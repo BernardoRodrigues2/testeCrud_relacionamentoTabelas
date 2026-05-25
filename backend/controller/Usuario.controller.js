@@ -30,6 +30,8 @@ const listar = async (req, res) => {
 }
 
 const buscarPorCod = async (req, res) => {
+    const id = req.params.id
+    
     try {
         const dados = await Usuario.findByPk(id)
         if (!dados) {

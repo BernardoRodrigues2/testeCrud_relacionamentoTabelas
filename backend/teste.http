@@ -1,0 +1,43 @@
+# - Testes da Api - REST Client
+
+# - Teste para verificar o funcionamento do Servidor
+
+GET http://localhost:3000/
+Accept: application/json
+
+### - Teste para cadastrar o Usuario
+
+POST  http://localhost:3000/usuario
+Content-Type: application/json
+
+{
+    "nome": "Bernardo",
+    "email": "bernardorodrigues@gmail.com",
+    "senha": "1234"
+}
+
+### - Teste para a listagem de Usuarios
+
+GET http://localhost:3000/usuarios
+Content-Type: application/json
+
+### - Teste para a consulta de Usuarios por id
+
+GET http://localhost:3000/usuario/1
+Content-Type: application/json
+
+### - Teste para a consulta de Usuarios por Nome
+
+GET  http://localhost:3000/usuario/buscar/Bernardo
+Content-Type: application/json
+
+### - Teste para Excluir Usuarios por id
+
+DELETE http://localhost:3000/usuario/3
+Content-Type: application/json
+
+### - Teste para Atualizar Usuarios
+
+PUT http://localhost:3000/usuario/2
+Content-Type: application/json
+

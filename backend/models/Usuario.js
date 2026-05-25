@@ -15,7 +15,7 @@ const Usuarios = db.define('usuarios', {
     },
 
     email: {
-        type: DataTypes.STRING(40),
+        type: DataTypes.STRING(60),
         allowNull: false
     },
 
