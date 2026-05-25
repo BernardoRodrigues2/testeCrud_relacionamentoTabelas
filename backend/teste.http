@@ -5,6 +5,12 @@
 GET http://localhost:3000/
 Accept: application/json
 
+############################################################################
+
+# - Testes da classe Usuario
+
+############################################################################
+
 ### - Teste para cadastrar o Usuario
 
 POST  http://localhost:3000/usuario
@@ -41,3 +47,65 @@ Content-Type: application/json
 PUT http://localhost:3000/usuario/2
 Content-Type: application/json
 
+############################################################################
+
+# - Testes da classe Produto
+
+############################################################################
+
+### - Teste para cadastrar o Produto
+
+POST  http://localhost:3000/produto
+Content-Type: application/json
+
+{
+    "nomeProduto": "Nike",
+    "categoria": "Air",
+    "numero": 38,
+    "quantidade": 20,
+    "precoUnit": 699.99
+}
+
+### - Teste para a listagem de Produtos
+
+GET http://localhost:3000/produtos
+Content-Type: application/json
+
+### - Teste para a consulta de Produtos por id
+
+GET http://localhost:3000/produto/1
+Content-Type: application/json
+
+### - Teste para a consulta de Produtos por Nome
+
+GET  http://localhost:3000/produto/buscar/Nike
+Content-Type: application/json
+
+### - Teste para Excluir Produto por id
+
+DELETE http://localhost:3000/produto/3
+Content-Type: application/json
+
+### - Teste para Atualizar Produto
+
+PUT http://localhost:3000/produto/2
+Content-Type: application/json
+
+############################################################################
+
+# - Testes da classe Movimento
+
+############################################################################
+
+### - Teste para cadastrar o Movimento
+
+POST  http://localhost:3000/movimento
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idProduto": 1,
+    "tipo": "ENTRADA",
+    "qtdeMov": 30,
+    "data": "2026-05-25"
+}

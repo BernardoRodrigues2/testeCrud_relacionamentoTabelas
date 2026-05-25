@@ -1,11 +1,11 @@
-const { where } = require('sequelize')
+// const { where } = require('sequelize')
 
-const Produto = require('../models/Usuario')
+const Produto = require('../models/Produto')
 
 const cadastrar = async (req, res) => {
     const valores = req.body
 
-    if (!valores.nome || !valores.email || !valores.senha || !valores.quantidade || !valores.precoUnit) {
+    if (!valores.nomeProduto || !valores.categoria || !valores.numero || !valores.quantidade || !valores.precoUnit) {
         return res.status(400).json({ message: 'Todos os campos são obrigatorios!' })
     }
 
@@ -29,6 +29,8 @@ const listar = async (req, res) => {
 }
 
 const buscarPorCod = async (req, res) => {
+    const id = req.params.id
+
     try {
         const dados = await Produto.findByPk(id)
         if (!dados) {
@@ -43,10 +45,10 @@ const buscarPorCod = async (req, res) => {
 }
 
 const buscarPorNome = async (req, res) => {
-    const nome = req.params.nome
+    const nomeProduto = req.params.nomeProduto
 
     try {
-        const dados = await Produto.findOne({ where: { nome: nome } })
+        const dados = await Produto.findOne({ where: { nomeProduto: nome } })
         if (!dados) {
             res.status(404).json({ message: 'Não foi possivel encontrar o nome do Produto!' })
         } else {

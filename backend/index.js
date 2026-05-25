@@ -7,6 +7,7 @@ const conn = require('./db/conn')
 
 const usuarioController = require('./controller/Usuario.controller')
 const produtoController = require('./controller/Produto.controller')
+const movimentoController = require('./controller/Movimento.controller')
 
 const hostname = 'localhost'
 const PORT = 3000
@@ -30,12 +31,16 @@ app.delete('/usuario/:id', usuarioController.excluir)
 app.put('/usuario/:id', usuarioController.atualizar)
 
 // Rotas dos Produtos: 
-app.post('/produto', usuarioController.cadastrar)
-app.get('/produtos', usuarioController.listar)
-app.get('/produto/:id', usuarioController.buscarPorCod)
-app.get('/produto/buscar/:nome', usuarioController.buscarPorNome)
-app.delete('/produto/:id', usuarioController.excluir)
-app.put('/produto/:id', usuarioController.atualizar)
+app.post('/produto', produtoController.cadastrar)
+app.get('/produtos', produtoController.listar)
+app.get('/produto/:id', produtoController.buscarPorCod)
+app.get('/produto/buscar/:nome', produtoController.buscarPorNome)
+app.delete('/produto/:id',produtoController.excluir)
+app.put('/produto/:id', produtoController.atualizar)
+
+// Rotas dos Movimentos: 
+app.post('/movimento', movimentoController.cadastrar)
+
 
 // Rota padrão:
 app.get('/', (req,res) =>{
